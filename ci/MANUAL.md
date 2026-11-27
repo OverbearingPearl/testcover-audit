@@ -553,6 +553,11 @@ coloured header, white body, grey footer — and the header colour is the
 message: red for a failure, green for the one good thing that can happen to a
 package.  That is the one thing worth scanning a subject line for.
 
+The MELPA subject is those two facts and nothing else: `[MELPA] package: N
+downloads`.  The repository name is left out because it is usually the
+package name again, and a subject that a mail client has to truncate has
+stopped being scannable.
+
 No images and one colour each, so a client that strips styles down to text
 loses nothing.  Logs are deliberately kept out of the HTML: they are in the
 text part and in `failure-report.txt`, and pasting arbitrary log lines into

@@ -67,7 +67,7 @@ runs:
         set -euo pipefail
 
         if [ -z "$COUNT" ]; then
-          echo "downloads_text=no downloads recorded yet" >> "$GITHUB_OUTPUT"
+          echo "downloads_text=no downloads yet" >> "$GITHUB_OUTPUT"
         else
           echo "downloads_text=$COUNT downloads" >> "$GITHUB_OUTPUT"
         fi
@@ -148,7 +148,10 @@ runs:
         smtp-user: ${{ inputs.smtp-user }}
         smtp-pass: ${{ inputs.smtp-pass }}
         to: ${{ inputs.to }}
-        subject: "[MELPA] ${{ github.repository }} - ${{ inputs.package }}"
+        # Package and count, nothing else: the repository name is usually the
+        # package name again, and a subject that needs trimming in a mail
+        # client is a subject that has stopped being scannable.
+        subject: "[MELPA] ${{ inputs.package }}: ${{ steps.state.outputs.downloads_text }}"
         body: |
           ${{ inputs.report }}
 
